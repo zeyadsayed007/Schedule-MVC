@@ -1,0 +1,28 @@
+﻿<h1 style="black;text-align:center;border-radius:15px;">
+    Welcome to Helwan University
+</h1>
+
+@{
+    const string Uni = "Helwan Uni.";
+    string GreetVisitor() => "Schedule";
+}
+<h3 class="alert alert-info text-center">University System</h3>
+<h3 class="alert alert-primary text-center">@GreetVisitor()</h3>
+<h3 class="alert alert-secondary text-center">@Uni</h3>
+@{
+    int currentHour = DateTime.Now.Hour;
+}
+@if (currentHour >= 4 && currentHour < 12)
+{
+    <h3 class="alert alert-success text-center text-uppercase ">Good morning</h3>
+}
+else if (currentHour >= 12 && currentHour < 19)
+{
+    <h3 class="alert alert-warning text-center text-uppercase ">Good Afternoon</h3>
+}
+else
+{
+    <h3 class="alert alert-dark text-center text-uppercase ">Good evening</h3>
+}
+<h4 class="alert alert-success text-end">@DateTime.Now</h4>
+

@@ -1,0 +1,56 @@
+﻿@model Student
+
+<h1 class="alert alert-danger text-center">
+    Are You Sure To Delete This?
+</h1>
+
+<dl class="row">
+
+    <dt class="col-2">Id</dt>
+    <dd class="col-16">@Model.Id</dd>
+
+    <dt class="col-2">Full Name</dt>
+    <dd class="col-10">@Model.FullName</dd>
+
+    <dt class="col-2">National Id</dt>
+    <dd class="col-10">@Model.NationalId</dd>
+
+    <dt class="col-2">Email</dt>
+    <dd class="col-10">@Model.Email</dd>
+
+    <dt class="col-2">Department</dt>
+    <dd class="col-10">@Model.Department</dd>
+
+    <dt class="col-2">Phone No</dt>
+    <dd class="col-10">@Model.PhoneNo</dd>
+
+    <dt class="col-2">Date of Birth</dt>
+    <dd class="col-10">@Model.DateOfBirth</dd>
+
+    <dt class="col-2">Enrollment Date And Time</dt>
+    <dd class="col-10">@Model.EnrollmentDateAndTime</dd>
+
+    <dt class="col-2">GPA</dt>
+    <dd class="col-10">@Model.GPA</dd>
+
+    <dt class="col-2">Attendance Time</dt>
+    <dd class="col-10">@Model.Attendance</dd>
+
+    <dt class="col-2">Password</dt>
+    <dd class="col-10">@Model.Password</dd>
+
+    <dt class="col-2">Is Active</dt>
+    <dd class="col-10">@Model.IsActive</dd>
+
+    <dt class="col-2">Subject</dt>
+    <dd class="col-10">@Model.Subject.Name (@Model.Subject.Description)</dd>
+</dl>
+
+<form method="post" asp-controller="Students" asp-action="DeleteCurrent">
+    <input type="hidden"asp-for="Id"/>
+    <button type="submit" class="btn btn-danger col-4 fw-bold">Delete</button>
+</form>
+
+<a asp-controller="Students" asp-action="GetIndexView" class="btn btn-info col-4 mt-1">
+    Back to list
+</a>

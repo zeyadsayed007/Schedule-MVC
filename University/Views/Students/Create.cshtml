@@ -1,0 +1,74 @@
+﻿@model Student
+
+<h1 class="alert alert-warning text-center">
+    Create New Student
+</h1>
+<form method="post" asp-controller="Students" asp-action="AddNew" class="col-4">
+    @* <div asp-validation-summary="All" class="text-danger"></div> *@
+    <div>
+        <label asp-for="FullName" class="form-label">Full Name</label>
+        <input type="text" asp-for="FullName" class="form-control" />
+        <span asp-validation-for="FullName" class="text-danger"></span>
+    </div>
+    <div>
+        <label asp-for="NationalId" class="form-label">National Id</label>
+        <input type="text" asp-for="NationalId" class="form-control" />
+        <span asp-validation-for="NationalId" class="text-danger"></span>
+    </div>
+    <div>
+        <label asp-for="Email" class="form-label">Email</label>
+        <input type="text" asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+    <div>
+        <label asp-for="Department" class="form-label">Department</label>
+        <input type="text" asp-for="Department" class="form-control" />
+        <span asp-validation-for="Department" class="text-danger"></span>
+    </div>
+    <div>
+        <label asp-for="PhoneNo" class="form-label">Phone No</label>
+        <input type="text" asp-for="PhoneNo" class="form-control" />
+        <span asp-validation-for="PhoneNo" class="text-danger"></span>
+    </div>
+    <div>
+        <label asp-for="DateOfBirth" class="form-label">Date Of Birth</label>
+        <input asp-for="DateOfBirth" class="form-control" />
+        <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+    </div>
+    <div>
+        <label asp-for="EnrollmentDateAndTime" class="form-label">Enrollment Date And Time</label>
+        <input asp-for="EnrollmentDateAndTime" class="form-control" />
+        <span asp-validation-for="EnrollmentDateAndTime" class="text-danger"></span>
+    </div>
+    <div>
+        <label asp-for="GPA" class="form-label">GPA</label>
+        <input asp-for="GPA" class="form-control" />
+        <span asp-validation-for="GPA" class="text-danger"></span>
+    </div>
+    <div>
+        <label asp-for="Attendance" class="form-label">Attendance</label>
+        <input type="number" asp-for="Attendance" class="form-control" />
+        <span asp-validation-for="Attendance" class="text-danger"></span>
+    </div>
+    <div>
+        <label asp-for="Password" class="form-label">Password</label>
+        <input type="Password" asp-for="Password" class="form-control" />
+        <span asp-validation-for="Password" class="text-danger"></span>
+    </div>
+    <div>
+        <label asp-for="IsActive" class="form-label">Is Active</label>
+        <input type="checkbox" asp-for="IsActive" />
+        <span asp-validation-for="IsActive" class="text-danger"></span>
+    </div>
+    <div>
+        <label asp-for="SubjectId" class="form-label">Subject</label>
+        <select asp-for="SubjectId" class="form-control" asp-items="ViewBag.AllSubjects">
+            <option value="0" selected disabled>--Select Subject--</option>
+        </select>
+        <span asp-validation-for="SubjectId" class="text-danger"></span>
+    </div>
+
+    <div style="margin-bottom:50px;">
+        <button type="submit" class="btn btn-primary col-12">Add</button>
+    </div>
+</form>
